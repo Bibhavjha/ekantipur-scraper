@@ -1,0 +1,58 @@
+PROMPTS USED IN CURSOR AI — Ekantipur Scraper Project
+======================================================
+
+PROMPT 1 — Project skeleton
+-----------------------------
+I need to write a Python Playwright scraper for ekantipur.com. 
+Can you give me a basic skeleton with sync_playwright, a browser 
+launch with headless=False, and a main() function? No logic yet, 
+just the structure with imports and a placeholder for two tasks: 
+entertainment news and cartoon of the day.
+
+PROMPT 2 — Handling lazy-loaded images
+----------------------------------------
+On ekantipur.com the article images are lazy-loaded. When I inspect 
+the img tag in DevTools, the src attribute shows a placeholder but 
+the real image URL is in data-src. How do I handle this in Playwright 
+so I get the actual image URL?
+
+PROMPT 3 — Nepali text in JSON
+--------------------------------
+My output.json is showing escaped unicode like \u092e\u0928\u094b 
+instead of actual Nepali characters. How do I fix this when using 
+json.dump() in Python?
+
+PROMPT 4 — Waiting for dynamic content
+----------------------------------------
+The entertainment section on ekantipur.com loads articles 
+dynamically. My script sometimes runs before the cards appear. 
+What is the right Playwright method to wait until at least 5 
+article cards are visible before I start extracting data?
+
+PROMPT 5 — Error handling for missing author
+---------------------------------------------
+Some articles on ekantipur.com do not have an author name. 
+I want to return null in the JSON for those cases instead of 
+crashing the script. Can you show me a try/except pattern for 
+this inside a for loop?
+
+PROMPT 6 — Cartoon section locating
+-------------------------------------
+I need to find the cartoon of the day section on ekantipur.com. 
+In DevTools I can see it has a heading with the Nepali text 
+"गव्यत्र". How can I use Playwright to locate an element by 
+its Nepali text content and then get the image and author 
+from within that same container?
+
+PROMPT 7 — Making image URLs absolute
+---------------------------------------
+Some image URLs I extract start with "/" instead of "https://". 
+Can you write a short helper function that converts relative 
+image URLs to absolute URLs using ekantipur.com as the base domain?
+
+PROMPT 8 — Final output structure
+-----------------------------------
+Can you help me write the final part of the script that builds 
+the output dictionary with keys "entertainment_news" (a list) 
+and "cartoon_of_the_day" (a single object), then saves it to 
+output.json with utf-8 encoding and ensure_ascii=False?
